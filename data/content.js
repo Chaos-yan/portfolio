@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
         "file": "assets/video/guimi-pv.mp4",
         "poster": "assets/images/poster-guimi.mp4.jpg",
         "duration": "0:43",
-        "description_zh": "给《诡秘之主》做的一个43秒音乐PV。这么短的时间做不了太多铺垫，所以就搞了一个很简单的弧线：开头氛围铺一铺，中间紧张感往上推，最后一下释放。声音素材上，低频用减法合成器搓了一个sub-bass的drone，提供那种不太舒服的身体震动感；中频把钢琴采样倒放然后做了频谱拉伸，原来的音头完全没了，变成一个有点像弦乐但又不太像的陌生化音色；高频上散了一些不规则的金属敲击声和颗粒合成的小点，制造那种不确定的威胁信号。画面和音乐的对位是精确到帧的，低频突然抽掉、高频瞬态砸进来，都是卡着画面剪辑点来的。短视频嘛，就追求一个快进快出、氛围到位。",
+        "description_zh": "给《诡秘之主》做的一个43秒音乐PV。这么短的时间做不了太多铺垫，所以就搞了一个很简单的弧线：开头氛围铺一铺，中间紧张感往上推，最后一下释放。声音素材上，低频用减法合成器搓了一个sub-bass的drone，给听众塑造持续的压迫感；中频把钢琴采样倒放然后做了频谱拉伸，弱化音头后产生一种类似弦乐群但不完全相同的音色质感；高频上散布了不规则的金属敲击声，用瞬态冲击营造紧张和不安。画面和音乐的对位是精确到帧的，低频突然抽掉、高频瞬态砸进来，都是卡着画面剪辑点来的。短视频嘛，就追求一个快进快出、氛围到位。",
         "description_en": "A 43-second music PV I did for 'Lord of the Mysteries'. Can't do much setup in that amount of time, so I went with a simple arc: establish atmosphere at the start, push tension through the middle, release at the end. Sound materials: low end uses a subtractive-synth sub-bass drone for that uncomfortable physical rumble; midrange takes reversed piano samples with spectral stretching so the transients are gone and it becomes this defamiliarized, almost-string-like texture; high end scatters irregular metallic hits and granular dots to carry uncertain threat signals. Picture sync is frame-precise — low-end spectral drops and high-end transient slams all land on the cut points. Short-form stuff, the goal is just in and out fast with the vibe in place.",
         "tech": "1080p · Frame-precise Sync · Spectral Processing · Short-form Arc",
         "tech_zh": "1080p · 帧级同步 · 频谱处理 · 短视频叙事"
