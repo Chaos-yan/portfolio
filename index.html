@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Game Music Designer & Composer">
+    <meta property="og:title" content="YS — Game Music Portfolio">
+    <meta property="og:description" content="Interactive Game Music · Electronic Production · Orchestral Composition">
+    <meta property="og:type" content="website">
+    <title>YS — Game Music Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="#" class="nav-logo">YS</a>
+        <div class="nav-right">
+            <a href="#works" class="nav-link" data-zh="作品" data-en="Works">作品</a>
+            <a href="#about" class="nav-link" data-zh="关于" data-en="About">关于</a>
+            <button class="lang-btn" id="langBtn">
+                <span class="opt on" data-l="zh">中</span>
+                <span class="opt" data-l="en">EN</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" id="about">
+        <h1 class="hero-title" data-zh="游戏音乐设计师" data-en="Game Music Designer">游戏音乐设计师</h1>
+        <p class="hero-text" data-zh="专注游戏交互音频、电子音乐制作与管弦乐写作。硕士毕业于爱丁堡大学作曲专业，拥有《英雄联盟手游》及西山居项目的音频设计经验。擅长 Wwise 中间件开发、合成器音色设计及全流程音频管线搭建。" data-en="Focusing on interactive game audio, electronic music production, and orchestral composition. MSc in Composition from the University of Edinburgh. Professional experience with League of Legends: Wild Rift and Seasun Games. Specialized in Wwise middleware, synthesizer sound design, and full-pipeline audio production.">专注游戏交互音频、电子音乐制作与管弦乐写作。硕士毕业于爱丁堡大学作曲专业，拥有《英雄联盟手游》及西山居项目的音频设计经验。擅长 Wwise 中间件开发、合成器音色设计及全流程音频管线搭建。</p>
+        <div class="hero-contact">
+            <a href="mailto:15706778301@163.com">15706778301@163.com</a>
+            <span class="sep">/</span>
+            <span data-zh="深圳" data-en="Shenzhen">深圳</span>
+        </div>
+    </header>
+
+    <main class="works" id="works"></main>
+
+    <footer class="footer">
+        <span>© 2026</span>
+        <span class="sep">—</span>
+        <span>Crafted with care.</span>
+    </footer>
+
+    <!-- Audio Modal -->
+    <div class="modal" id="audioModal">
+        <div class="modal-bg" id="audioBg"></div>
+        <div class="modal-box">
+            <button class="modal-x" id="audioX">✕</button>
+            <div class="modal-viz"><canvas id="audioViz"></canvas></div>
+            <div class="modal-info">
+                <span class="modal-cat" id="audioCat"></span>
+                <h2 class="modal-title" id="audioTitle"></h2>
+                <p class="modal-desc" id="audioDesc"></p>
+                <div class="modal-tech" id="audioTech"></div>
+            </div>
+            <div class="modal-ctrl">
+                <button class="c-btn" id="apPrev">◂</button>
+                <button class="c-btn c-play" id="apPlay">▶</button>
+                <button class="c-btn" id="apNext">▸</button>
+                <div class="c-track">
+                    <span class="c-time" id="apCur">0:00</span>
+                    <div class="c-bar" id="apBar"><div class="c-fill" id="apFill"></div></div>
+                    <span class="c-time" id="apDur">0:00</span>
+                </div>
+                <div class="c-vol">
+                    <input type="range" id="apVol" min="0" max="100" value="80">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-bg" id="videoBg"></div>
+        <div class="modal-box wide">
+            <button class="modal-x" id="videoX">✕</button>
+            <div class="video-wrap"><video id="videoEl" controls playsinline preload="none"></video></div>
+            <div class="modal-info">
+                <span class="modal-cat" id="videoCat"></span>
+                <h2 class="modal-title" id="videoTitle"></h2>
+                <p class="modal-desc" id="videoDesc"></p>
+                <div class="modal-tech" id="videoTech"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="globalAudio" preload="none"></audio>
+    <script src="data/content.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
