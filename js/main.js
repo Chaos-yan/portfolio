@@ -25,14 +25,36 @@ $('#langBtn').onclick=function(){
     render();
 };
 
+// ---- Hero Viz ----
+function heroViz(){
+    const c=$('#heroViz');if(!c)return;
+    const ctx=c.getContext('2d');let bars=[],t=0;
+    function resize(){
+        const dpr=Math.min(window.devicePixelRatio||1,2);
+        c.width=window.innerWidth*dpr;c.height=window.innerHeight*dpr;
+        c.style.width=window.innerWidth+'px';c.style.height=window.innerHeight+'px';
+        ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);
+        const W=window.innerWidth,H=window.innerHeight,count=Math.floor(W/14);
+        bars=Array.from({length:count},()=>({h:15+Math.random()*H*.45,ph:Math.random()*Math.PI*2,sp:.006+Math.random()*.018}));
+    }
+    resize();window.addEventListener('resize',resize);
+    (function draw(){t+=.016;const W=window.innerWidth,H=window.innerHeight;ctx.clearRect(0,0,W,H);
+        bars.forEach((b,i)=>{const x=(i/bars.length)*W,h=b.h+Math.sin(t*b.sp+b.ph)*b.h*.25,y=H/2-h/2,a=.06+Math.abs(Math.sin(t*b.sp+b.ph))*.07;
+            const g=ctx.createLinearGradient(x,0,x,W);g.addColorStop(0,'rgba(212,148,106,0)');g.addColorStop(.45,`rgba(212,148,106,${a})`);g.addColorStop(.5,`rgba(200,120,80,${a*1.2})`);g.addColorStop(.55,`rgba(212,148,106,${a})`);g.addColorStop(1,'rgba(212,148,106,0)');
+            ctx.fillStyle=g;ctx.fillRect(x-1.5,y,3,h);
+            ctx.strokeStyle=`rgba(212,148,106,${a*.25})`;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(x-2,H/2);ctx.lineTo(x+2,H/2);ctx.stroke();
+        });
+        requestAnimationFrame(draw);
+    })();
+}
+
 // ---- Render ----
 const $$=(s,p)=>[...(p||document).querySelectorAll(s)];
 function render(){
     const d=D();if(!d?.works)return;
-    const all=[
-        ...(d.works.audio||[]).map(w=>({...w,type:'audio'})),
-        ...(d.works.video||[]).map(w=>({...w,type:'video'}))
-    ];
+    const videos=(d.works.video||[]).map(w=>({...w,type:'video'}));
+    const audios=(d.works.audio||[]).map(w=>({...w,type:'audio'}));
+    const all=[...videos,...audios];
     $('#works').innerHTML=all.map((w,i)=>`
         <article class="work">
             <div class="work-media" data-play data-idx="${i}" data-type="${w.type}">
@@ -101,5 +123,6 @@ function closeVideo(){const v=$('#videoEl');v.pause();v.innerHTML='';$('#videoMo
 $('#videoX').onclick=closeVideo;$('#videoBg').onclick=closeVideo;
 document.addEventListener('keydown',e=>{if(!$('#videoModal').classList.contains('open'))return;if(e.key==='Escape')closeVideo()});
 
+heroViz();
 render();
 })();
